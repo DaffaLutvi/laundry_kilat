@@ -19,6 +19,12 @@ class JadwalViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
+  void dispose() {
+    _repository.removeListener(_onRepoChanged);
+    super.dispose();
+  }
+
   bool get isLoading => _isLoading;
   String? get error => _error;
   String get selectedHari => _selectedHari;

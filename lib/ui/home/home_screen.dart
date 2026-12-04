@@ -200,7 +200,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: const Icon(Icons.local_laundry_service_rounded, size: 18, color: AppTheme.primaryColor),
                     ),
                     const SizedBox(width: 8),
-                    Text('Pekerjaan Hari Ini', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                    Flexible(
+                      child: Text('Pekerjaan Hari Ini', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
+                    ),
                     const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
