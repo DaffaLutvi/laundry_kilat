@@ -33,11 +33,11 @@ Halaman **Info & Promo** adalah fitur custom yang memungkinkan pengelolaan infor
 - **Tips**: Tips perawatan pakaian untuk pelanggan
 
 ### Fitur Utama
-1. **Filter Multi-Kategori**: Menggunakan `FilterChip` untuk menyaring info berdasarkan kategori
+1. **Filter Multi-Kategori**: Menggunakan `FilterChip` untuk menyaring info berdasarkan kategori (`Semua`, `Promo`, `Paket`, `Layanan`, `Estimasi`, `Tips`)
 2. **Prioritas "Penting"**: Informasi penting ditampilkan di atas dengan badge visual dan auto-sort
 3. **CRUD Lengkap**: Tambah, hapus, dan toggle status penting
 4. **Share ke Clipboard**: Format pesan profesional dengan branding untuk dibagikan ke pelanggan
-5. **Statistik Real-time**: Menampilkan jumlah informasi per kategori
+5. **Jumlah Info Dinamis**: Menampilkan jumlah informasi yang sesuai filter aktif secara langsung
 
 ### Manfaat Bisnis
 - Memudahkan komunikasi promo/layanan ke pelanggan
@@ -74,93 +74,87 @@ Semua dependency didaftarkan di `lib/config/dependencies.dart` menggunakan `Mult
 ## 📱 Screenshot Aplikasi
 
 ### 1. Tab Beranda (Home)
-> **TODO**: Tambahkan screenshot tab Beranda dengan ringkasan cucian dan jadwal hari ini
 
-![Tab Beranda](screenshots/01_beranda.png)
+![Tab Beranda - Ringkasan & Jadwal](screenshot/Screenshot%202026-12-04%20145949.png)
+![Tab Beranda - Daftar Pekerjaan Hari Ini](screenshot/Screenshot%202026-12-04%20145839.png)
 
 **Fitur:**
-- Ringkasan statistik cucian (total, aktif, selesai) dengan progress bar
-- Jadwal antar-jemput hari ini
-- Cucian aktif dengan toggle status selesai langsung dari Beranda
+- Ringkasan statistik cucian (Total 8, Aktif 5, Selesai 3) dengan progress bar (38%)
+- Jadwal antar-jemput hari ini (contoh: jadwal `Ibu rahma` pukul `17:00`)
+- Pekerjaan Hari Ini dengan daftar cucian aktif (`Budi Santoso`, `Ibu Ani Suryani`, `Pak Joko Widodo`, `Mbak Citra Ayu`, `Kak Aldi Firmansyah`) yang dapat dicentang langsung dari Beranda
 
 ---
 
 ### 2. Tab Jadwal
-> **TODO**: Tambahkan screenshot tab Jadwal dengan filter hari
 
-![Tab Jadwal](screenshots/02_jadwal.png)
+![Tab Jadwal](screenshot/Screenshot%202026-12-04%20145956.png)
+![Form Tambah Jadwal Baru](screenshot/Screenshot%202026-12-04%20145936.png)
 
 **Fitur:**
-- SegmentedButton untuk filter 4 hari unggulan + FilterChip untuk hari lainnya
-- Kartu jadwal dengan ikon dan warna per jenis layanan (Jemput/Antar/Ambil di Toko)
-- FAB untuk tambah jadwal baru
-- Edit dan delete jadwal dengan konfirmasi
+- `SegmentedButton` untuk filter (`Semua`, `Senin`, `Selasa`, `Rabu`) + `FilterChip` untuk hari lainnya (`Kamis`, `Jumat`, `Sabtu`, `Minggu`)
+- Kartu jadwal dengan badge jenis layanan (`Jemput`, `Antar`, `Ambil di Toko`)
+- FAB `+ Tambah Jadwal` untuk membuka form tambah jadwal baru
+- Aksi `Ubah` dan `Hapus` pada setiap kartu jadwal
 
 ---
 
 ### 3. Tab Checklist
-> **TODO**: Tambahkan screenshot tab Checklist dengan grup Aktif dan Selesai
 
-![Tab Checklist](screenshots/03_checklist.png)
+![Tab Checklist](screenshot/Screenshot%202026-12-04%20150003.png)
+![Form Catat Cucian Masuk](screenshot/Screenshot%202026-12-04%20150010.png)
 
 **Fitur:**
-- Grup "Cucian Aktif" dan "Selesai" dengan visual berbeda
+- Daftar **Cucian Aktif (Proses)** dengan jumlah badge dan grup **Selesai**
 - Checkbox untuk toggle status selesai
-- Kalkulator estimasi pengerjaan otomatis
-- Share pesan profesional ke clipboard
-- Badge reaktif di tab navigation
+- Kalkulator **Estimasi Selesai Otomatis** pada form Catat Cucian Masuk (contoh: `~24 Jam`)
+- Tombol bagikan (share) pesan ke clipboard dan hapus item
+- Badge reaktif (`5`) di tab navigasi Checklist
 
 ---
 
 ### 4. Tab Info & Promo
-> **TODO**: Tambahkan screenshot tab Info & Promo dengan filter kategori
 
-![Tab Info & Promo](screenshots/04_info_promo.png)
+![Tab Info & Promo](screenshot/Screenshot%202026-12-04%20150021.png)
+![Form Tambah Info & Promo](screenshot/Screenshot%202026-12-04%20150027.png)
 
 **Fitur:**
-- FilterChip untuk 5 kategori (Promo, Paket, Layanan, Estimasi, Tips)
-- Badge visual untuk info penting (auto-sort di atas)
-- Share info ke clipboard dengan format branded
-- CRUD lengkap dengan FAB tambah info
+- `FilterChip` untuk kategori (`Semua`, `Promo`, `Paket`, `Layanan`, `Estimasi`, `Tips`)
+- Badge visual `PENTING` untuk info prioritas (auto-sort di atas)
+- Tombol share info ke clipboard, toggle bintang penting, dan hapus
+- FAB `+ Tambah Info` untuk membuka form tambah info & promo
 
 ---
 
 ### 5. Beranda: Sebelum Item Dicentang
-> **TODO**: Tambahkan screenshot Beranda dengan item cucian belum selesai (checkbox unchecked)
 
-![Beranda Sebelum](screenshots/05_beranda_before.png)
+![Beranda Sebelum Item Dicentang - Ringkasan](screenshot/Screenshot%202026-12-04%20145831.png)
+![Beranda Sebelum Item Dicentang - Daftar Item](screenshot/Screenshot%202026-12-04%20145839.png)
 
 **Status:**
-- Cucian "Budi Santoso" belum dicentang (isDone: false)
-- Statistik: Total 8, Aktif 5, Selesai 3
-- Progress bar: 37.5%
+- Cucian (`Budi Santoso`, `Ibu Ani Suryani`, `Pak Joko Widodo`, `Mbak Citra Ayu`, `Kak Aldi Firmansyah`) belum dicentang (`isDone: false`)
+- Statistik pada Ringkasan Hari Ini: Total `8`, Aktif `5`, Selesai `3` (`3 dari 8 selesai`)
+- Progress bar: `38%` dan badge Checklist pada NavigationBar menunjukkan `5`
 
 ---
 
 ### 6. Beranda: Sesudah Item Dicentang
-> **TODO**: Tambahkan screenshot Beranda setelah item cucian dicentang selesai (checkbox checked)
 
-![Beranda Sesudah](screenshots/06_beranda_after.png)
-
-**Status:**
-- Cucian "Budi Santoso" sudah dicentang (isDone: true)
-- Statistik: Total 8, Aktif 4, Selesai 4
-- Progress bar: 50%
-- Item berubah warna hijau dengan teks dicoret
-
-**Reactive Update**: Statistik dan progress bar update otomatis saat checkbox ditoggle!
+> **TODO**: Screenshot Beranda sesudah sebuah item dicentang belum tersedia di folder `screenshot/`. Silakan ambil screenshot Beranda setelah mencentang salah satu checkbox cucian agar perubahan statistik, progress bar, dan status item terlihat.
 
 ---
 
 ## 🧪 Hasil Flutter Test
 
-### Unit Test: `info_promo_view_model_test.dart`
+![Hasil Flutter Test](screenshot/Screenshot%202026-12-04%20151624.png)
 
 ```
-00:08 +8: All tests passed!
+PS D:\Tugas Kuliah\Semester 5\Pemrograman Perangkat Mobile\Repository_Tugas\laundry_kilat> flutter test
+00:14 +12: All tests passed!
 ```
 
-**Test Cases (8/8 PASSED):**
+### Unit Test: `test/info_promo_view_model_test.dart`
+
+**Test Cases (8 tests):**
 1. ✅ Initial state should be not loading and no error
 2. ✅ Load should set isLoading to true then false
 3. ✅ Load should populate info list from repository
@@ -170,13 +164,9 @@ Semua dependency didaftarkan di `lib/config/dependencies.dart` menggunakan `Mult
 7. ✅ ViewModel should notify listeners on load
 8. ✅ ViewModel should notify listeners on kategori change
 
-### Widget Test: `widget_test.dart`
+### Widget Test: `test/widget_test.dart`
 
-```
-00:12 +12: All tests passed!
-```
-
-**Test Cases (4/4 PASSED):**
+**Test Cases (4 tests):**
 1. ✅ Aplikasi merender 4 tab dengan arsitektur baru
 2. ✅ Navigasi ke tab Jadwal menampilkan daftar jadwal
 3. ✅ Navigasi ke tab Checklist menampilkan FAB Catat Cucian
@@ -188,7 +178,7 @@ Semua dependency didaftarkan di `lib/config/dependencies.dart` menggunakan `Mult
 Total Tests: 12
 Passed: 12 (100%)
 Failed: 0
-Duration: ~12 seconds
+Duration: 00:14
 ```
 
 **Coverage:**
@@ -371,19 +361,19 @@ test/
 | Nama aplikasi dan tema + alasan | ✅ | Bagian header |
 | Tabel pemetaan model | ✅ | Tabel di atas |
 | Penjelasan fitur buatan sendiri | ✅ | Section "Info & Promo" |
-| Screenshot setiap tab (4) | ⚠️ | TODO: Perlu diambil manual |
-| Screenshot Beranda sebelum/sesudah centang | ⚠️ | TODO: Perlu diambil manual |
+| Screenshot setiap tab (4) | ✅ | Section "Screenshot Aplikasi" |
+| Screenshot Beranda sebelum item dicentang | ✅ | Section 5 ("Beranda: Sebelum Item Dicentang") |
+| Screenshot Beranda sesudah item dicentang | ⚠️ | Belum ada di folder `screenshot/` |
 | Hasil flutter test | ✅ | Section "Hasil Flutter Test" |
 
 ---
 
 ## 👨‍💻 Developer
 
-**Nama**: [Nama Anda]  
-**NIM**: [NIM Anda]  
+**Nama**: Daffa Lutvi Mahendra  
+**NIM**: 20240040142  
 **Mata Kuliah**: Pemrograman Perangkat Mobile  
 **Semester**: 5  
-**Tahun**: 2024/2025
 
 ---
 
